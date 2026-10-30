@@ -279,7 +279,11 @@ pnpm instance:list
 
 ## Paso a cliente definitivo
 
-Cuando una instancia de prueba pasa a cliente que paga, se reutiliza tal cual:
+Cuando una instancia de prueba pasa a cliente que paga, se reutiliza tal cual.
+
+Antes, el cliente recibe el presupuesto, la guía de uso y el contrato de encargo del tratamiento:
+salen de las [plantillas para el cliente](plantillas-cliente/README.md), que dicen qué adaptar en
+cada caso.
 
 1. **Dominio del cliente** (p. ej. `chat.<su-dominio>`): su DNS apunta al VPS o a Cloudflare; se
    cambia `PUBLIC_BASE_URL` en el entorno y `INSTANCIA_N_DOMINIO` en `caddy.env`, y se añade el
