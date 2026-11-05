@@ -155,7 +155,7 @@ services:
       - '80:80'
       - '443:443'
     env_file:
-      - path: /srv/chatbot/caddy.env # ACME_CORREO, INSTANCIA_1_DOMINIO … INSTANCIA_3_DOMINIO
+      - path: /srv/chatbot/caddy.env # ACME_CORREO, INSTANCIA_1_DOMINIO … INSTANCIA_3_DOMINIO, GESTOR_CITAS_DOMINIO
         format: raw
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro

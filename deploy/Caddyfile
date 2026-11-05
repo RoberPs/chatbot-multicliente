@@ -7,6 +7,7 @@
 #   INSTANCIA_1_DOMINIO=sub1.tu-dominio
 #   INSTANCIA_2_DOMINIO=sub2.tu-dominio
 #   INSTANCIA_3_DOMINIO=sub3.tu-dominio
+#   GESTOR_CITAS_DOMINIO=sub4.tu-dominio   (gestor de citas, repositorio gestor-citas-peluqueria)
 #
 # Los subdominios son de UN SOLO NIVEL: el certificado gratuito de Cloudflare no cubre dos.
 
@@ -68,4 +69,12 @@
 
 {$INSTANCIA_3_DOMINIO} {
 	import instancia instancia-3
+}
+
+# Gestor de citas de peluqueria (repositorio gestor-citas-peluqueria, deploy/README.md).
+# Su compose propio une el contenedor gestor-citas-app a la red chatbot_proxy; las
+# cabeceras de seguridad (HSTS, CSP) las pone la app.
+# Si se quita GESTOR_CITAS_DOMINIO de caddy.env, hay que quitar tambien este bloque.
+{$GESTOR_CITAS_DOMINIO} {
+	import instancia gestor-citas-app
 }
